@@ -9,9 +9,10 @@
 window.SITE = {
   name: "Seyi Adesigbin",
   shortName: "Seyi",
-  tagline: "Data analyst and designer.",
+  tagline: "Problem solver across data, systems and design.",
   intro:
-    "I take messy numbers from health systems and turn them into pages people actually read.",
+    "I've spent my career on health programmes in Nigeria, fixing the data and tools that clinics and teams " +
+    "depend on.",
   // Text on the round sticker on the Desk. Set to null to remove the sticker.
   sticker: "Open to work",
 
@@ -27,8 +28,8 @@ window.SITE = {
   },
 
   // Report view copy. The headline's middle line is shown in the accent colour.
-  reportHeadline: ["Seyi", "turns data", "into sense."],
-  heroTags: ["Analyst", "Designer"],
+  reportHeadline: ["Seyi", "fixes the systems", "people rely on."],
+  heroTags: ["Problem solver", "Designer"],
 
   threeWords: ["Excellence", "Integrity", "Creativity"],
 
@@ -54,8 +55,8 @@ window.SITE = {
 
   expertise: [
     {
-      title: "Data Analysis",
-      text: "Over four years of quantitative data analysis, turning complex data into actionable insights that drive informed decisions."
+      title: "Data and Systems",
+      text: "Over four years of health data work: migrating patient records, building tracking tools and analysing programme data to guide decisions."
     },
     {
       title: "Graphics Design",
@@ -134,15 +135,6 @@ window.SITE = {
       end: 2019,
       text: "Delivered technical support and troubleshooting to staff, resolving software-related issues."
     }
-  ],
-
-  // Headline numbers, all taken from the experience text above.
-  stats: [
-    { value: 3400, label: "health facilities analysed across Kaduna and Kano" },
-    { value: 10000, plus: true, label: "ART patients' data analysed" },
-    { value: 95, suffix: "%", label: "patient retention achieved" },
-    { value: 25, label: "telehealth platforms assessed in Lagos" },
-    { value: 21, label: "key informant interviews conducted" }
   ],
 
   // "weight" (1-3) is a placeholder for how prominent a tool looks in the Report. You decide the real values.
