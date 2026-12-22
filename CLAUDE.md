@@ -65,22 +65,22 @@ This is the one tracking list for agreed work. Rule: when a feature or task is a
 change, and remove it when it is merged. Every handover lists everything below, not only open pull requests.
 
 Done and merged (do not redo): avatar pop-up (#8), share-preview tags, sitemap and robots (#9), self-hosted fonts (#12),
-timeline walker, role flags and places, section menu (#15), review notes (?review, #17 to #19), repo setup and CI
-(#20), holding page with the 3D desk (#21, #22; live on Cloudflare as a Worker until the swap; its wording lives in
-`holding/holding.js`, separate from `next/`).
+timeline walker, role flags and places, section menu (#15), review notes (?review, #17 to #19), repo setup and CI (#20),
+problem-solver headline, holding page with the 3D desk (#21, #22; live on Cloudflare as a Worker until the swap; its
+wording lives in `holding/holding.js`, separate from `next/`).
 
 Agreed, not built:
-- **Headline rewrite** (`feature/headline-problem-solver`): the hero headline, lead text, ANALYST tag, Expertise "Data
-  Analysis" card and share-preview text should not lead with "Data Analysis"; the maintainer wants to come across as a
-  problem solver. Ask for wording and facts; do not invent them.
+- **Corrections and tools**: bring `content.js` in line with the career bank. Decided: RADET was used in 113
+  facilities; Tableau and Filmora come off the tools list. Also: 25+ telehealth providers interviewed (site says 21),
+  "Digital Health Analyst" (site says Specialist), "ACE Strategy & Consult Limited", the UNICEF title, video editing
+  since 2024 (site says "a few months"). Tool weights come from career-bank levels: strong 3, working 2, basic 1.
 - **Timeline detail**: flags and places per role are done (#15). Still to do: show roles within each year (months and a
   stop per role) and refined role text, keeping title, dates and place readable at a glance. Waits for the maintainer's
   career-hub data.
 - **Personalised icons**: every icon on the site, favicon included, drawn for this site; no stock icons.
-- **Resume PDF**, real tool weights, domain confirmation for share-preview URLs: waiting on the maintainer.
+- **Resume PDF** and domain confirmation for share-preview URLs: waiting on the maintainer.
 - **The swap change**, last: DNS, `CNAME`, hosting. Steps are in `holding/SWAP.md`; remove `holding/` afterwards. Stay
-  on GitHub Pages with a public repo unless the maintainer decides otherwise. Planned around the end of December 2026; it
-  should follow the headline rewrite so the live site does not lead with "Data Analysis".
+  on GitHub Pages with a public repo unless the maintainer decides otherwise. Planned around the end of December 2026.
 
 Not decided: restyling the Desk view to match the holding page's 3D look, and launching the Report first.
 

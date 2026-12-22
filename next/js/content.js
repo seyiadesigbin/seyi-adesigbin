@@ -9,9 +9,10 @@
 window.SITE = {
   name: "Seyi Adesigbin",
   shortName: "Seyi",
-  tagline: "Data analyst and designer.",
+  tagline: "Problem solver across data, systems and design.",
   intro:
-    "I take messy numbers from health systems and turn them into pages people actually read.",
+    "On health programmes in Nigeria I moved patient records across 74 facilities, built a tracking tool used in 113 " +
+    "and cut missed appointments by 10%.",
   // Text on the round sticker on the Desk. Set to null to remove the sticker.
   sticker: "Open to work",
 
@@ -27,8 +28,8 @@ window.SITE = {
   },
 
   // Report view copy. The headline's middle line is shown in the accent colour.
-  reportHeadline: ["Seyi", "turns data", "into sense."],
-  heroTags: ["Analyst", "Designer"],
+  reportHeadline: ["Seyi", "fixes the systems", "people rely on."],
+  heroTags: ["Problem solver", "Designer"],
 
   threeWords: ["Excellence", "Integrity", "Creativity"],
 
@@ -54,8 +55,8 @@ window.SITE = {
 
   expertise: [
     {
-      title: "Data Analysis",
-      text: "Over four years of quantitative data analysis, turning complex data into actionable insights that drive informed decisions."
+      title: "Data and Systems",
+      text: "Over four years of health data work: migrating patient records, building tracking tools and analysing programme data to guide decisions."
     },
     {
       title: "Graphics Design",
