@@ -43,7 +43,7 @@ See `README.md` for the file map. Key points:
 
 ## Conventions
 
-- Behaviour respects `prefers-reduced-motion` (no animated count-up, no tidy animation).
+- Behaviour respects `prefers-reduced-motion` (no tidy animation, no timeline walk).
 - Interactive things must work from the keyboard and carry accessible names.
 - Git on Windows warns "LF will be replaced by CRLF". This is expected and harmless.
 
@@ -52,7 +52,7 @@ See `README.md` for the file map. Key points:
 - `node --check` on every file in `next/js/` (also run by CI).
 - Screenshots with headless Edge:
   `"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-first-run --user-data-dir=<temp dir> --window-size=1400,1900 --virtual-time-budget=5000 --screenshot=<file.png> "file:///.../next/index.html#desk"`
-  Use `#report` for the Report. Add `--force-prefers-reduced-motion` to see final values of the count-up.
+  Use `#report` for the Report. Add `--force-prefers-reduced-motion` to see the final state of animations.
 - Limits of that setup: it will not render narrower than about 500px; it cannot drag or press keys; its animation clock
   is not normal; its network calls to Web3Forms failed, so only a real browser can confirm delivery.
 - There are no automated tests, so the definition of done is met by the checks above plus a stated list of what a person

@@ -18,7 +18,6 @@
     return a;
   }
   function reducedMotion() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
-  function format(stat, n) { return n.toLocaleString() + (stat.plus ? "+" : "") + (stat.suffix || ""); }
 
   function section(id, tag, heading) {
     var s = el("section", "fig");
@@ -63,46 +62,12 @@
     return s;
   }
 
-  /* ---------- key figures ---------- */
-  function figures() {
-    var s = section("figures", "Fig. 1 / Key figures", "The work, in numbers.");
-    var grid = el("div", "stats");
-    var counters = [];
-    site.stats.forEach(function (st) {
-      var box = el("div", "stat");
-      var b = el("b", null, format(st, st.value)); // final value in the HTML; animation is an extra
-      box.appendChild(b);
-      box.appendChild(el("span", null, st.label));
-      grid.appendChild(box);
-      counters.push({ node: b, stat: st });
-    });
-    s.appendChild(grid);
-
-    if (!reducedMotion() && "IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          io.unobserve(e.target);
-          var c = counters.filter(function (x) { return x.node === e.target; })[0];
-          var t0 = performance.now();
-          (function tick(t) {
-            var p = Math.min((t - t0) / 1200, 1);
-            c.node.textContent = format(c.stat, Math.round(c.stat.value * (1 - Math.pow(1 - p, 3))));
-            if (p < 1) requestAnimationFrame(tick); else c.node.textContent = format(c.stat, c.stat.value);
-          })(t0);
-        });
-      });
-      counters.forEach(function (c) { io.observe(c.node); });
-    }
-    return s;
-  }
-
   /* ---------- timeline ---------- */
   function timeline() {
     var first = Math.min.apply(null, site.experience.map(function (x) { return x.start; }));
     var last = Math.max.apply(null, site.experience.map(function (x) { return x.end; }));
     var n = last - first + 1;
-    var s = section("timeline", "Fig. 2 / Career timeline", site.experience.length + " roles since " + first + ". Select a bar to read more.");
+    var s = section("timeline", "Fig. 1 / Career timeline", site.experience.length + " roles since " + first + ". Select a bar to read more.");
 
     var chart = el("div", "gantt");
     chart.style.setProperty("--years", String(n));
@@ -161,7 +126,7 @@
 
   /* ---------- expertise ---------- */
   function expertise() {
-    var s = section("expertise", "Fig. 3 / Areas of expertise", "What I do.");
+    var s = section("expertise", "Fig. 2 / Areas of expertise", "What I do.");
     var grid = el("div", "areas");
     site.expertise.forEach(function (x) {
       var card = el("div", "area");
@@ -175,7 +140,7 @@
 
   /* ---------- toolkit ---------- */
   function toolkit() {
-    var s = section("toolkit", "Fig. 4 / Toolkit", "The toolkit.");
+    var s = section("toolkit", "Fig. 3 / Toolkit", "The toolkit.");
     var wrap = el("ul", "bubbles");
     site.tools.forEach(function (t) {
       var li = el("li", "b b-" + (t.weight || 1), t.name);
@@ -237,7 +202,7 @@
     nav.setAttribute("aria-label", "Report sections");
     // Scroll without changing the address, so the URL stays #report.
     function jump(id) { document.getElementById(id).scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); }
-    [["figures", "Fig.1"], ["timeline", "Fig.2"], ["expertise", "Fig.3"], ["toolkit", "Fig.4"], ["contact", "Contact"]].forEach(function (p) {
+    [["timeline", "Fig.1"], ["expertise", "Fig.2"], ["toolkit", "Fig.3"], ["contact", "Contact"]].forEach(function (p) {
       var a = link("#" + p[0], p[1]);
       a.addEventListener("click", function (e) { e.preventDefault(); jump(p[0]); });
       nav.appendChild(a);
@@ -246,7 +211,6 @@
     root.appendChild(head);
 
     root.appendChild(hero());
-    root.appendChild(figures());
     root.appendChild(timeline());
     root.appendChild(expertise());
     root.appendChild(toolkit());
@@ -255,8 +219,8 @@
     // A floating, draggable menu to jump between sections once the header has scrolled away.
     if (window.SectionMenu) {
       root.appendChild(window.SectionMenu.create([
-        { id: "figures", label: "Key figures" }, { id: "timeline", label: "Career timeline" },
-        { id: "expertise", label: "Expertise" }, { id: "toolkit", label: "Toolkit" }, { id: "contact", label: "Contact" }
+        { id: "timeline", label: "Career timeline" }, { id: "expertise", label: "Expertise" },
+        { id: "toolkit", label: "Toolkit" }, { id: "contact", label: "Contact" }
       ], jump));
     }
   }
